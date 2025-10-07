@@ -1,0 +1,351 @@
+/* =============== GLOBAL STYLES =============== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #fff8f0;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Smooth transitions for all */
+a, button {
+  transition: all 0.3s ease;
+}
+
+/* =============== NAVBAR =============== */
+.navbar {
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.navbar .nav-link {
+  color: #333 !important;
+  transition: color 0.3s, background-color 0.3s;
+  border-radius: 30px;
+  padding: 8px 18px !important;
+}
+
+.navbar .nav-link.active {
+  background-color: #ffc107;
+  color: #fff !important;
+}
+
+.navbar .nav-hover:hover {
+  background-color: #ffcd39;
+  color: #fff !important;
+}
+
+.navbar-brand img {
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover img {
+  transform: rotate(-10deg) scale(1.05);
+}
+
+/* Sticky Navbar Enhancement */
+.navbar.sticky-top {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+/* =============== HERO SECTION =============== */
+.hero {
+  background: url('../images/hero-burger.jpg') no-repeat center center/cover;
+  height: 90vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hero h1, 
+.hero p {
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.rotating-text {
+  color: #ffb703;
+  font-weight: 600;
+  animation: fade 3s infinite;
+}
+
+@keyframes fade {
+  0% {opacity: 0;}
+  50% {opacity: 1;}
+  100% {opacity: 0;}
+}
+/* Responsive Video Section */
+.video-wrapper {
+  position: relative;
+  width: 90%;          /* takes 90% of available width */
+  max-width: 100%;     /* never exceed container */
+  aspect-ratio: 16 / 9; /* automatically maintains video ratio */
+  margin: 0 auto;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.video-fluid {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: none;
+}
+
+/* =============== MENU SECTION =============== */
+.fixed-img {
+  height: 250px;
+  object-fit: cover;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+.menu-item.card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff0e0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.menu-item .card-body {
+  padding: 20px;
+}
+
+.menu-item h4 {
+  color: #dc3545;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.menu-item p {
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.menu-item .price {
+  font-weight: 600;
+  color: #ff0000;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+/* Hover animation */
+.menu-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.15);
+}
+
+/* Order Button */
+.btn-order {
+  background-color: #ff4d4d;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+}
+
+.btn-order:hover {
+  background-color: #e60000;
+}
+
+/* =============== ABOUT PAGE STYLES =============== */
+
+/* Carousel captions for restaurant slider */
+.carousel-caption h5 {
+    background-color: rgba(0,0,0,0.5);
+    display: inline-block;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.3rem;
+    font-size: 1.1rem;
+}
+
+/* Customer Feedback Section */
+#feedbackCarousel .carousel-item {
+    padding: 1rem 2rem;
+}
+
+#feedbackCarousel .carousel-item p {
+    margin-bottom: 0.5rem;
+    color: #444;
+}
+
+#feedbackCarousel .feedback-stars {
+    color: #ffc107; /* Yellow stars for rating */
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Feedback card styling */
+#feedbackCarousel .carousel-item div {
+    background-color: #fff0e0;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect for feedback card */
+#feedbackCarousel .carousel-item div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 18px rgba(0,0,0,0.15);
+}
+
+/* =============== Contact Page Styles =============== */
+body {
+  background-color: #fff8f0;
+  color: #333;
+}
+
+/* Header Section */
+header {
+  background: #dc3545;
+  color: #fff;
+}
+
+/* Contact Form */
+form label {
+  font-weight: 500;
+}
+
+form .form-control {
+  border-radius: 0.5rem;
+  padding: 10px;
+}
+
+form .btn {
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+form .btn:hover {
+  background-color: #e60000;
+}
+
+/* Map Styling */
+iframe {
+  border: 0;
+  border-radius: 10px;
+}
+
+
+
+/* =============== FOOTER =============== */
+footer {
+  background-color: #111;
+  color: #fff;
+}
+
+footer h5 {
+  color: #ffc107;
+}
+
+footer p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+footer .bi {
+  color: #ffc107;
+  margin-right: 8px;
+}
+
+footer a:hover {
+  color: #ffc107;
+}
+
+footer img {
+  border-radius: 10px;
+}
+
+/* Divider line */
+footer hr {
+  opacity: 0.2;
+}
+
+/* =============== RESPONSIVE =============== */
+@media (max-width: 768px) {
+  .hero {
+    height: 70vh;
+  }
+
+  .menu-item img {
+    height: 220px;
+  }
+
+  footer img {
+    width: 200px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    #feedbackCarousel .carousel-item div {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    #feedbackCarousel .carousel-item div {
+        padding: 10px;
+    }
+    .carousel-caption h5 {
+        font-size: 1rem;
+    }
+}
+/* Alert Message */
+#formAlert {
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  iframe {
+    height: 250px !important;
+  }
+}
+
+
+/* video Responsiveness */
+@media (max-width: 768px) {
+  .video-container {
+    height: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-container {
+    height: 220px;
+  }
+}
+
+/* Fade-in animation for smooth loading */
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.98);}
+  to {opacity: 1; transform: scale(1);}
+}
+

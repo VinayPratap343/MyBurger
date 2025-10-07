@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burger Point | Delivery</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body { font-family: "Poppins", sans-serif; background-color: #fff8f0; color: #333; }
+h1,h4 { color: #dc3545; }
+.card { border-radius: 20px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); background-color: #fff0e0; }
+#placeOrderBtn { background-color: #28a745; color: #fff; font-weight: 600; padding: 12px 25px; border-radius: 25px; }
+#placeOrderBtn:hover { background-color: #45c75a; }
+
+/* Animation Overlay */
+#orderAnimation {
+  position: fixed; top:0; left:0; right:0; bottom:0;
+  background: rgba(255,255,255,0.95);
+  display:flex; justify-content:center; align-items:center;
+  flex-direction: column; font-size: 1.5rem; font-weight: 700; color: #dc3545;
+  z-index: 9999; display: none; animation: fadeIn 0.5s ease forwards;
+}
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 10px; height: 10px;
+  background-color: #ffcd39;
+  animation: fall 2s linear infinite;
+}
+@keyframes fall {
+  0% {transform: translateY(-10px) rotate(0deg);}
+  100% {transform: translateY(600px) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<header class="bg-danger text-white text-center py-5">
+  <div class="container">
+    <h1 class="fw-bold">📦 Delivery Page</h1>
+    <p class="lead">Check your final bill and place your order</p>
+<a class="nav-link fw-semibold nav-hover" href="menu.html"><i class="bi bi-card-list me-1"></i>Menu</a>
+ </div>
+</header>
+
+<main class="container my-5">
+  <div class="card mx-auto" style="max-width:500px;">
+    <h4 class="fw-bold mb-3">Your Order Summary</h4>
+    <ul id="billItems" class="list-unstyled mb-3"></ul>
+    <p class="fw-bold fs-5" id="totalPrice">Total: $0</p>
+    <button id="placeOrderBtn" class="btn">Place Order</button>
+  </div>
+</main>
+
+<div id="orderAnimation">
+  <div>🎉 Your order is placed! 🍔✨</div>
+  <div>Please wait for your delicious burger…</div>
+</div>
+
+<script>
+// ======= Fetch order data from localStorage =======
+const savedOrder = JSON.parse(localStorage.getItem('currentOrder')) || {
+  burger: {name:'Classic Beef Burger', price:5, qty:1},
+  offers: []
+};
+
+const billItemsEl = document.getElementById('billItems');
+const totalPriceEl = document.getElementById('totalPrice');
+
+// ======= Render Order Function =======
+function renderOrder() {
+  billItemsEl.innerHTML = '';
+  let total = 0;
+
+  // --- Add burger ---
+  if(savedOrder.burger){
+    const burgerQty = savedOrder.burger.qty || 1;
+    const burgerPrice = parseFloat(savedOrder.burger.price) || 0;
+    const burgerTotal = burgerPrice * burgerQty;
+    const burgerLi = document.createElement('li');
+    burgerLi.textContent = `${savedOrder.burger.name} x${burgerQty} - $${burgerTotal.toFixed(2)}`;
+    billItemsEl.appendChild(burgerLi);
+    total += burgerTotal;
+  }
+
+  // --- Add offers ---
+  if(savedOrder.offers && savedOrder.offers.length > 0){
+    savedOrder.offers.forEach(item => {
+      const itemQty = parseInt(item.quantity) || 1;
+      const itemPrice = parseFloat(item.price) || 0;
+      const itemTotal = itemPrice * itemQty;
+      const li = document.createElement('li');
+      li.textContent = `${item.name} x${itemQty} - $${itemTotal.toFixed(2)}`;
+      billItemsEl.appendChild(li);
+      total += itemTotal;
+    });
+
+    // Full combo message
+    if(savedOrder.offers.length >= 2){
+      const comboLi = document.createElement('li');
+      comboLi.textContent = "✅ Full Combo Selected!";
+      comboLi.style.color = "green";
+      billItemsEl.appendChild(comboLi);
+    }
+  }
+
+  totalPriceEl.textContent = `Total: $${total.toFixed(2)}`;
+}
+
+// Initial render
+renderOrder();
+
+// ======= Place Order Button =======
+document.getElementById('placeOrderBtn').addEventListener('click', ()=>{
+  const overlay = document.getElementById('orderAnimation');
+  overlay.style.display = 'flex';
+
+  // Confetti effect
+  for(let i=0;i<50;i++){
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random()*100 + '%';
+    confetti.style.backgroundColor = `hsl(${Math.random()*360}, 70%, 50%)`;
+    confetti.style.animationDuration = (Math.random()*2+2) + 's';
+    overlay.appendChild(confetti);
+  }
+
+  // Clear order after 5 seconds
+  setTimeout(()=>{
+    overlay.style.display = 'none';
+    overlay.innerHTML = '<div>🎉 Your order is placed! 🍔✨</div><div>Please wait for your delicious burger…</div>';
+    localStorage.removeItem('currentOrder');
+  },5000);
+});
+</script>
+
+</body>
+</html>

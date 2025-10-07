@@ -1,0 +1,47 @@
+body {
+  background-color: #fffaf2;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Menu Cards */
+.menu-item {
+  background-color: #fff0e0;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.menu-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.menu-item img {
+  border-radius: 15px 15px 0 0;
+  height: 220px;
+  object-fit: cover;
+}
+
+.price {
+  color: #ff0000;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Buttons */
+.btn-order {
+  background-color: #ff4d4d;
+  border: none;
+  border-radius: 8px;
+}
+
+.btn-order:hover {
+  background-color: #e60000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .menu-item img {
+    height: 180px;
+  }
+}

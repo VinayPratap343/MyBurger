@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burger Point | Order</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: "Poppins", sans-serif; background-color: #fff8f0; color: #333; }
+h1,h4 { color: #dc3545; }
+.card { border-radius: 20px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); background-color: #fff0e0; }
+#placeOrderBtn { background-color: #dc3545; color: #fff; font-weight: 600; padding: 12px 25px; border-radius: 25px; }
+#placeOrderBtn:hover { background-color: #ff4d4d; }
+.offer-item { display:flex; align-items:center; margin-bottom:10px; }
+.offer-item img { width:50px; margin-right:10px; }
+.offer-item input[type=number] { width:60px; margin-left:10px; }
+</style>
+</head>
+<body>
+
+<header class="bg-danger text-white text-center py-5">
+  <div class="container">
+    <h1 class="fw-bold">🍔 Order Your Burger</h1>
+    <p class="lead">Select burger and add offers</p>
+        <a class="nav-link fw-semibold nav-hover" href="menu.html"><i class="bi bi-card-list me-1"></i>Menu</a>
+  </div>
+  </header>
+
+<main class="container my-5">
+  <div class="card mx-auto" style="max-width:500px;">
+    <h4 class="fw-bold mb-3">Your Selection</h4>
+    
+    <div class="mb-3">
+      <label for="burgerSelect" class="form-label">Select Burger</label>
+      <select id="burgerSelect" class="form-select">
+        <option value="Classic Beef Burger|5">Classic Beef Burger - $5</option>
+        <option value="Chicken Delight|5">Chicken Delight - $5</option>
+        <option value="Veg Supreme|4.5">Veg Supreme - $4.5</option>
+        <option value="Smokin BBQ Burger|6">Smokin BBQ Burger - $6</option>
+        <option value="Cheesy Crunch|5.5">Cheesy Crunch - $5.5</option>
+        <option value="Spicy Rocket Burger|6">Spicy Rocket Burger - $6</option>
+        <option value="Chicken Burger|5">Chicken Burger - $5</option>
+        <option value="Green Chile Cheeseburger|6">Green Chile Cheeseburger - $6</option>
+        <option value="Salmon Burger|7">Salmon Burger - $7</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="burgerQty" class="form-label">Quantity</label>
+      <input type="number" id="burgerQty" class="form-control" value="1" min="1">
+    </div>
+
+    <h5 class="mt-3">Add Offers</h5>
+    <div class="offer-item">
+      <input type="checkbox" id="offer1" data-price="2">
+      <img src="images/cold_drink.jpg" alt="Cold Drink">
+      <label for="offer1">Cold Drink ($2)</label>
+      <input type="number" id="qty_offer1" value="1" min="1" style="display:none;">
+    </div>
+
+    <div class="offer-item">
+      <input type="checkbox" id="offer2" data-price="3">
+      <img src="images/french_fries.jpg" alt="Fries">
+      <label for="offer2">French Fries ($3)</label>
+      <input type="number" id="qty_offer2" value="1" min="1" style="display:none;">
+    </div>
+
+    <button id="placeOrderBtn" class="btn mt-3 w-100">Proceed to Delivery</button>
+  </div>
+</main>
+
+<script>
+const offerCheckboxes = document.querySelectorAll('.offer-item input[type="checkbox"]');
+offerCheckboxes.forEach(box => {
+  const qtyInput = document.getElementById('qty_' + box.id);
+  box.addEventListener('change', () => {
+    qtyInput.style.display = box.checked ? 'inline-block' : 'none';
+  });
+});
+
+document.getElementById('placeOrderBtn').addEventListener('click', () => {
+  const burgerSelect = document.getElementById('burgerSelect').value.split('|');
+  const burgerName = burgerSelect[0];
+  const burgerPrice = parseFloat(burgerSelect[1]);
+  const burgerQty = parseInt(document.getElementById('burgerQty').value) || 1;
+
+  const order = {
+    burger: { name: burgerName, price: burgerPrice, qty: burgerQty },
+    offers: []
+  };
+
+  offerCheckboxes.forEach(box => {
+    if(box.checked){
+      const qty = parseInt(document.getElementById('qty_' + box.id).value) || 1;
+      order.offers.push({ 
+        name: box.nextElementSibling.textContent, 
+        price: parseFloat(box.dataset.price), 
+        quantity: qty 
+      });
+    }
+  });
+
+  localStorage.setItem('currentOrder', JSON.stringify(order));
+  window.location.href = 'delivery.html';
+});
+</script>
+
+</body>
+</html>
